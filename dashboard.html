@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Multi-Role - H'pets Grooming & Pet Care</title>
+    <meta name="description" content="Portal dashboard H'pets untuk reservasi layanan grooming, memantau status perawatan anabul secara real-time, dan manajemen reservasi masuk untuk admin.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="role-customer">
+
+    <!-- Header & Navigation -->
+    <header class="dash-header">
+        <div class="dash-nav">
+            <a href="dashboard.html" class="dash-brand">
+                <div class="brand-icon">🐾</div>
+                <div class="brand-text">
+                    <h1>H'pets Dashboard</h1>
+                    <span class="brand-badge" id="dashBrandBadge">Member & Care Portal</span>
+                </div>
+            </a>
+
+            <div class="dash-user-actions">
+                <a href="index.html" class="btn-public-home">🌐 Beranda Utama</a>
+
+                <!-- Quick POV Switcher Button -->
+                <button type="button" class="btn-pov-switch" id="btnHeaderSwitchPov" title="Beralih sudut pandang antara Admin dan Pelanggan">
+                    <span id="switchPovIcon">🔄</span>
+                    <span id="switchPovText">Ganti ke POV Admin</span>
+                </button>
+
+                <!-- User Profile Badge with Role Tag -->
+                <div class="user-profile-badge">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="user-name" id="userNameDisplay">Siti Rahma</span>
+                            <span class="role-tag-badge customer" id="userRoleBadge">Pelanggan</span>
+                        </div>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn" title="Keluar dari akun">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Context Strip Showing Active POV -->
+    <div class="pov-context-strip" id="povContextStrip">
+        <div class="pov-context-inner">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 16px;" id="contextEmoji">👤</span>
+                <span id="contextText">
+                    <strong>POV Penerima Layanan (Pelanggan):</strong> Anda dapat memesan jadwal baru, memantau pengerjaan anabul secara live, & melihat rekam medis.
+                </span>
+            </div>
+            <span style="font-size: 11.5px; opacity: 0.85;" id="contextHint">💡 Klik tombol "Ganti ke POV Admin" di atas untuk melihat tampilan pengelola.</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="dash-container">
+        
+        <!-- Welcome Card & Quick Summary -->
+        <section class="dash-welcome-card" id="dashWelcomeCard">
+            <div>
+                <h2 class="welcome-title" id="welcomeTitle">Selamat Datang di Portal Perawatan H'pets! 👋</h2>
+                <p class="welcome-sub" id="welcomeSubtitle">
+                    Kelola jadwal perawatan, pantau proses grooming anabul secara live, dan akses riwayat kesehatan anabul Anda dalam satu tempat.
+                </p>
+            </div>
+            <div class="quick-stats-strip" id="quickStatsStrip">
+                <!-- Dynamically rendered based on active role -->
+                <div class="stat-box">
+                    <div class="stat-box-val" id="statVal1">2</div>
+                    <div class="stat-box-lbl" id="statLbl1">Anabul Terdaftar</div>
+                </div>
+                <div class="stat-box" style="background: rgba(16, 185, 129, 0.25);">
+                    <div class="stat-box-val" id="statVal2">1 ⚡</div>
+                    <div class="stat-box-lbl" id="statLbl2">Sedang Dirawat</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-val" id="statVal3">5</div>
+                    <div class="stat-box-lbl" id="statLbl3">Total Kunjungan</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 FITUR UTAMA TABS NAVIGATION (ROLE-AWARE) -->
+        <nav class="feature-tabs-nav" aria-label="Menu Fitur Utama" id="featureTabsNav">
+            <!-- Fitur 1 Tab -->
+            <button class="tab-btn active" data-target="pane-fitur1" id="tabBtnFitur1">
+                <div class="tab-btn-icon" id="tabIcon1">📅</div>
+                <div>
+                    <span class="tab-btn-title" id="tabTitle1">1. Reservasi Layanan</span>
+                    <span class="tab-btn-desc" id="tabDesc1">Booking jadwal grooming & spa</span>
+                </div>
+            </button>
+
+            <!-- Fitur 2 Tab -->
+            <button class="tab-btn" data-target="pane-fitur2" id="tabBtnFitur2">
+                <div class="tab-btn-icon" id="tabIcon2">⏱️</div>
+                <div>
+                    <span class="tab-btn-title" id="tabTitle2">
+                        2. Status Perawatan
+                        <span class="badge-live-pulse" id="tabBadge2">LIVE ⚡</span>
+                    </span>
+                    <span class="tab-btn-desc" id="tabDesc2">Lacak progres grooming anabul</span>
+                </div>
+            </button>
+
+            <!-- Fitur 3 Tab -->
+            <button class="tab-btn" data-target="pane-fitur3" id="tabBtnFitur3">
+                <div class="tab-btn-icon" id="tabIcon3">📋</div>
+                <div>
+                    <span class="tab-btn-title" id="tabTitle3">3. Riwayat Hewan</span>
+                    <span class="tab-btn-desc" id="tabDesc3">Rekam medis & histori kunjungan</span>
+                </div>
+            </button>
+        </nav>
+
+        <!-- ===================================================
+             PANE FITUR 1: RESERVASI (PELANGGAN) VS MANAJEMEN ORDER (ADMIN)
+             =================================================== -->
+        <section class="feature-pane active" id="pane-fitur1">
+            
+            <!-- VIEW A: CUSTOMER POV (FORM RESERVASI + TIKET SAYA) -->
+            <div id="customerBookingSection">
+                <div class="booking-dashboard-grid">
+                    
+                    <!-- Left: Form Card -->
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <div>
+                                <h3 class="dash-card-title">📅 Buat Reservasi Layanan Baru</h3>
+                                <p class="dash-card-subtitle">Pilih anabul Anda, paket perawatan, dan jadwal kunjungan yang diinginkan.</p>
+                            </div>
+                        </div>
+
+                        <form id="dashBookingForm">
+                            <!-- Pilih Anabul -->
+                            <div class="dash-field" style="margin-bottom: 20px;">
+                                <label>Pilih Hewan Peliharaan</label>
+                                <div class="pet-quick-picker" id="customerPetPicker">
+                                    <div class="pet-quick-item selected" data-petname="Milo (Golden Retriever)" data-pettype="Anjing 🐶">
+                                        <span class="pet-avatar">🐶</span>
+                                        <div>
+                                            <div class="pet-name">Milo</div>
+                                            <div class="pet-breed">Golden Retriever • 14.8 kg</div>
+                                        </div>
+                                    </div>
+                                    <div class="pet-quick-item" data-petname="Luna (Persia Longhair)" data-pettype="Kucing 🐱">
+                                        <span class="pet-avatar">🐱</span>
+                                        <div>
+                                            <div class="pet-name">Luna</div>
+                                            <div class="pet-breed">Persia Longhair • 3.4 kg</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pilih Paket -->
+                            <div class="dash-field" style="margin-bottom: 20px;">
+                                <label>Pilih Paket Perawatan Utama</label>
+                                <div class="dash-pkg-grid">
+                                    <div class="dash-pkg-card" data-pkg="Basic Grooming" data-price="70000">
+                                        <div class="dash-pkg-header">
+                                            <span class="dash-pkg-name">🛁 Basic Grooming</span>
+                                            <span class="dash-pkg-price">Rp 70k</span>
+                                        </div>
+                                        <p class="dash-pkg-desc">Mandi steril, potong kuku, kuping, & blow dry.</p>
+                                    </div>
+
+                                    <div class="dash-pkg-card selected" data-pkg="Full Grooming & Styling" data-price="130000">
+                                        <div class="dash-pkg-header">
+                                            <span class="dash-pkg-name">✂️ Full Grooming</span>
+                                            <span class="dash-pkg-price">Rp 130k</span>
+                                        </div>
+                                        <p class="dash-pkg-desc">Basic + Haircut styling, sikat gigi, & parfum.</p>
+                                    </div>
+
+                                    <div class="dash-pkg-card" data-pkg="Medical Spa Jamur & Kutu" data-price="165000">
+                                        <div class="dash-pkg-header">
+                                            <span class="dash-pkg-name">🌿 Medical Spa</span>
+                                            <span class="dash-pkg-price">Rp 165k</span>
+                                        </div>
+                                        <p class="dash-pkg-desc">Sampo belerang medis, anti-kutu/jamur & lotion.</p>
+                                    </div>
+
+                                    <div class="dash-pkg-card" data-pkg="Pet Hotel & Daycare" data-price="80000">
+                                        <div class="dash-pkg-header">
+                                            <span class="dash-pkg-name">🏨 Pet Hotel</span>
+                                            <span class="dash-pkg-price">Rp 80k/hari</span>
+                                        </div>
+                                        <p class="dash-pkg-desc">Kamar ber-AC, makan higienis, bermain bebas.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add-ons -->
+                            <div class="dash-field" style="margin-bottom: 20px;">
+                                <label>Layanan Tambahan (Opsional)</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: normal; cursor: pointer;">
+                                        <input type="checkbox" class="dash-addon-chk" data-name="Antar-Jemput Anabul" data-price="25000">
+                                        🚗 Antar-Jemput (+Rp 25k)
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: normal; cursor: pointer;">
+                                        <input type="checkbox" class="dash-addon-chk" data-name="Vitamin Bulu & Kulit" data-price="20000">
+                                        ✨ Vitamin Bulu (+Rp 20k)
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: normal; cursor: pointer;">
+                                        <input type="checkbox" class="dash-addon-chk" data-name="Bersihkan Karang Gigi" data-price="35000">
+                                        🦷 Karang Gigi (+Rp 35k)
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: normal; cursor: pointer;">
+                                        <input type="checkbox" class="dash-addon-chk" data-name="Trim Bulu Telapak" data-price="15000">
+                                        🐾 Trim Telapak (+Rp 15k)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Tanggal & Jam -->
+                            <div class="form-grid-2">
+                                <div class="dash-field">
+                                    <label for="dashResDate">Tanggal Kunjungan *</label>
+                                    <input type="date" id="dashResDate" required>
+                                </div>
+                                <div class="dash-field">
+                                    <label for="dashTimeSlot">Pilihan Sesi Waktu *</label>
+                                    <select id="dashTimeSlot" required>
+                                        <option value="Pagi (09:00 - 11:30)">Pagi (09:00 - 11:30 WIB)</option>
+                                        <option value="Siang (12:30 - 15:00)">Siang (12:30 - 15:00 WIB)</option>
+                                        <option value="Sore (15:30 - 18:00)">Sore (15:30 - 18:00 WIB)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Catatan -->
+                            <div class="dash-field" style="margin-bottom: 24px;">
+                                <label for="dashNotes">Catatan untuk Groomer</label>
+                                <textarea id="dashNotes" rows="2" placeholder="Contoh: Bulu leher agak kusut, jangan dipotong terlalu pendek ya kak..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-dash-primary" id="btnSubmitDashBooking">
+                                🚀 Kirim & Konfirmasi Reservasi
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Summary Card + Active Tickets -->
+                    <div>
+                        <div class="dash-summary-card">
+                            <div>
+                                <h4 class="dash-summary-title">🧾 Ringkasan Booking</h4>
+                                <div class="dash-summary-item">
+                                    <span class="k">Anabul</span>
+                                    <span class="v" id="sumDashPet">Milo (Golden Retriever)</span>
+                                </div>
+                                <div class="dash-summary-item">
+                                    <span class="k">Paket</span>
+                                    <span class="v" id="sumDashPkg">Full Grooming & Styling (Rp 130.000)</span>
+                                </div>
+                                <div class="dash-summary-item">
+                                    <span class="k">Add-ons</span>
+                                    <span class="v" id="sumDashAddons">Tidak ada</span>
+                                </div>
+                                <div class="dash-summary-item">
+                                    <span class="k">Jadwal</span>
+                                    <span class="v" id="sumDashSchedule">-</span>
+                                </div>
+                                <div class="dash-summary-item">
+                                    <span class="k">Pembayaran</span>
+                                    <span class="v">Bayar di Tempat (Cash/QRIS)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="dash-total-box">
+                                    <div>
+                                        <span style="font-size: 12px; color: #64748b; font-weight: 600;">Total Biaya:</span>
+                                        <div class="dash-total-amount" id="sumDashTotal">Rp 130.000</div>
+                                    </div>
+                                    <span style="font-size: 28px;">🐾</span>
+                                </div>
+                                <p style="font-size: 12px; color: #64748b; text-align: center;">
+                                    Reservasi Anda akan langsung diterima oleh admin toko dan dapat dipantau di tab <strong>Status Perawatan</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Customer POV: My Active Tickets -->
+                        <div class="customer-my-tickets">
+                            <div class="customer-my-tickets-header">
+                                <h4 style="font-size: 15px; font-weight: 700; color: #1e293b;">🎫 Tiket Reservasi Saya</h4>
+                                <span style="font-size: 12px; color: #64748b;" id="myTicketsCount">2 Tiket</span>
+                            </div>
+                            <div id="customerTicketsList">
+                                <!-- Populated dynamically by dashboard.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VIEW B: ADMIN POV (MANAJEMEN RESERVASI MASUK DARI PELANGGAN) -->
+            <div id="adminBookingsSection" style="display: none;">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <div>
+                            <h3 class="dash-card-title">📥 Manajemen Reservasi Masuk dari Pelanggan</h3>
+                            <p class="dash-card-subtitle">
+                                Kelola daftar pesanan reservasi grooming dari pelanggan. Anda dapat mengonfirmasi jadwal atau langsung memasukkan anabul ke Stasiun Perawatan.
+                            </p>
+                        </div>
+                        <div>
+                            <button type="button" class="btn-public-home" id="btnAdminAddSampleBooking">
+                                ➕ Tambah Booking Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar Filters -->
+                    <div class="admin-bookings-toolbar">
+                        <div class="filter-btn-group" id="adminStatusFilters">
+                            <button type="button" class="filter-btn active" data-filter="all">Semua Booking (<span id="countAllBookings">0</span>)</button>
+                            <button type="button" class="filter-btn" data-filter="pending">Menunggu Konfirmasi (<span id="countPendingBookings">0</span>)</button>
+                            <button type="button" class="filter-btn" data-filter="progress">Sedang Dikerjakan (<span id="countProgressBookings">0</span>)</button>
+                            <button type="button" class="filter-btn" data-filter="done">Selesai (<span id="countDoneBookings">0</span>)</button>
+                        </div>
+                        <div style="font-size: 13px; color: #64748b;">
+                            Status real-time tersinkronisasi ⚡
+                        </div>
+                    </div>
+
+                    <!-- Table of Incoming Bookings -->
+                    <div class="admin-orders-table-wrap">
+                        <table class="admin-orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Kode Booking</th>
+                                    <th>Pelanggan</th>
+                                    <th>Anabul & Jenis</th>
+                                    <th>Paket Layanan</th>
+                                    <th>Jadwal Sesi</th>
+                                    <th>Total Biaya</th>
+                                    <th>Status</th>
+                                    <th>Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBookingsTableBody">
+                                <!-- Populated by dashboard.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================
+             PANE FITUR 2: STATUS PERAWATAN / LIVE TRACKER
+             =================================================== -->
+        <section class="feature-pane" id="pane-fitur2">
+            
+            <!-- Context Notice Banner -->
+            <div class="stepper-role-notice customer" id="stepperRoleNotice">
+                <span style="font-size: 18px;" id="stepperRoleIcon">👀</span>
+                <span id="stepperRoleText">
+                    <strong>Mode Live Tracker (Pelanggan):</strong> Anda sedang memantau tahapan perawatan anabul secara real-time yang sedang dikerjakan oleh Groomer di salon H'pets.
+                </span>
+            </div>
+
+            <div class="treatment-status-wrapper">
+                
+                <!-- Main Patient Card & Stepper -->
+                <div class="live-patient-card">
+                    
+                    <!-- Patient Banner -->
+                    <div class="patient-header-banner">
+                        <div class="patient-profile">
+                            <div class="patient-avatar-box" id="activePatientAvatar">🐶</div>
+                            <div class="patient-name-wrap">
+                                <h3 id="activePatientName">Milo (Golden Retriever)</h3>
+                                <p class="patient-meta-tag" id="activePatientPkg">Full Grooming & Styling • Sesi Pagi</p>
+                            </div>
+                        </div>
+
+                        <div class="patient-status-indicator">
+                            <span class="live-chip" id="currentProgressBadge">
+                                <span class="live-chip-dot"></span>
+                                Sedang Dikerjakan (Tahap 3/5)
+                            </span>
+                            <div style="font-size: 11px; opacity: 0.85; margin-top: 4px;" id="currentProgressSub">Update Real-Time oleh Groomer</div>
+                        </div>
+                    </div>
+
+                    <!-- 5-Step Stepper -->
+                    <div class="stepper-timeline" id="stepperContainer">
+                        <!-- Populated by dashboard.js -->
+                    </div>
+
+                </div>
+
+                <!-- Right: Groomer & Interactive Control -->
+                <div class="treatment-sidebar">
+                    
+                    <!-- Groomer Info Card -->
+                    <div class="groomer-info-card">
+                        <div class="groomer-card-header">
+                            <div class="groomer-avatar">👩‍⚕️</div>
+                            <div>
+                                <div class="groomer-name">Kak Sarah</div>
+                                <div class="groomer-role">Senior Certified Groomer</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5;" id="groomerNotesDisplay">
+                            "Milo sangat tenang dan pintar saat dimandikan. Saat ini sedang proses blow dry bulu agar lembut maksimal!"
+                        </p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <a href="https://wa.me/6281234567890?text=Halo%20Kak%20Sarah,%20mau%20tanya%20kondisi%20Milo%20di%20H'pets%20🐾" target="_blank" class="btn-contact-groomer" id="btnGroomerWa">
+                                💬 Chat Kak Sarah via WhatsApp
+                            </a>
+                            <button class="btn-public-home" style="width: 100%; border: none; cursor: pointer;" id="btnViewPhoto">
+                                📸 Lihat Foto Anabul Terkini
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN POV CONTROL PANEL (KENDALI STATUS) -->
+                    <div class="simulation-control-card" id="adminGroomingControlCard">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong style="font-size: 13px; color: #1e554e;">👑 Kontrol Tahapan Groomer (Admin):</strong>
+                        </div>
+                        <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;" id="adminControlHint">
+                            Sebagai Admin / Groomer, Anda memegang kendali untuk menaikkan tahap perawatan. Status ini akan langsung terlihat oleh Pelanggan secara live!
+                        </p>
+                        
+                        <!-- Advance Step Button -->
+                        <button class="btn-advance-step" id="btnAdvanceStep" style="margin-bottom: 10px;">
+                            Simulasi: Lanjut ke Tahap Berikutnya ➔
+                        </button>
+
+                        <!-- Update Groomer Note -->
+                        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+                            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Update Catatan untuk Pemilik:</label>
+                            <input type="text" id="adminGroomerNoteInput" placeholder="Ketik update kondisi anabul..." style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 6px;">
+                            <button type="button" class="btn-public-home" id="btnSaveGroomerNote" style="width: 100%; text-align: center; border: none; cursor: pointer; padding: 6px;">
+                                💾 Simpan Catatan Groomer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CUSTOMER POV FRIENDLY INFO CARD -->
+                    <div class="simulation-control-card" id="customerGroomingInfoCard" style="display: none; background: #f0fdf9; border-color: #bbf7d0;">
+                        <strong style="font-size: 13px; color: #166534;">🐾 Layanan Kasih Sayang H'pets:</strong>
+                        <p style="font-size: 12px; color: #475569; margin-top: 6px; line-height: 1.5;">
+                            Anabul Anda ditangani dengan produk 100% alami dan ruang perawatan bersuhu sejuk anti-stres. Kami akan mengirimkan pesan WhatsApp otomatis begitu anabul Anda siap dijemput!
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================
+             PANE FITUR 3: RIWAYAT HEWAN & DATABASE MEDIS
+             =================================================== -->
+        <section class="feature-pane" id="pane-fitur3">
+            <div class="pet-history-wrapper">
+                
+                <!-- Pet Selector Switcher -->
+                <div class="pet-profiles-nav">
+                    <div class="pet-profile-tab active" data-pet="milo">
+                        <span>🐶</span>
+                        <strong>Milo</strong>
+                        <small style="color: #64748b;">(Golden Retriever)</small>
+                    </div>
+                    <div class="pet-profile-tab" data-pet="luna">
+                        <span>🐱</span>
+                        <strong>Luna</strong>
+                        <small style="color: #64748b;">(Persia Longhair)</small>
+                    </div>
+                    <button class="btn-add-pet" id="btnOpenAddPet">
+                        <span>➕</span> Tambah Profil Hewan
+                    </button>
+                </div>
+
+                <!-- Selected Pet Overview Card -->
+                <div class="pet-detail-overview">
+                    <div class="pet-large-avatar" id="petDetailAvatar">🐶</div>
+                    <div class="pet-overview-info">
+                        <h2 id="petDetailName">Milo (Anjing 🐶)</h2>
+                        <div class="pet-overview-tags">
+                            <span class="pet-tag" id="petTagBreed">Ras: Golden Retriever</span>
+                            <span class="pet-tag" id="petTagAge">Usia: 2 Tahun 4 Bulan</span>
+                            <span class="pet-tag" id="petTagWeight">Bobot: 14.8 kg</span>
+                            <span class="pet-tag" id="petTagGender">Jenis: Jantan (Steril)</span>
+                        </div>
+                    </div>
+                    <div class="pet-health-status-box">
+                        <div style="font-size: 12px; color: #64748b;">Status Kesehatan:</div>
+                        <div class="health-status-val" id="petHealthVal">Sangat Sehat & Bugar</div>
+                        <div class="health-status-sub" id="petHealthCheckDate">Pemeriksaan Terakhir: Hari ini</div>
+                    </div>
+                </div>
+
+                <!-- Records Grid -->
+                <div class="records-grid">
+                    
+                    <!-- Left: Visit Timeline History -->
+                    <div class="visits-history-card">
+                        <div class="dash-card-header">
+                            <div>
+                                <h3 class="dash-card-title">📜 Histori Kunjungan & Perawatan</h3>
+                                <p class="dash-card-subtitle">Catatan rekam jejak grooming dan perawatan anabul di H'pets.</p>
+                            </div>
+                        </div>
+
+                        <div class="visits-timeline-list" id="visitsTimelineList">
+                            <!-- Populated by dashboard.js -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Vaccine & Parasite Records -->
+                    <div class="pet-vaccines-card">
+                        <div class="dash-card-header">
+                            <div>
+                                <h3 class="dash-card-title">🩺 Rekam Vaksinasi & Kutu</h3>
+                                <p class="dash-card-subtitle">Jadwal kekebalan tubuh anabul.</p>
+                            </div>
+                        </div>
+
+                        <div class="vaccine-list" id="vaccineListContainer">
+                            <!-- Populated by dashboard.js -->
+                        </div>
+
+                        <div style="margin-top: 22px; background: #f0fdf9; border-radius: var(--radius-sm); padding: 14px; font-size: 12px; color: #1e554e;" id="petHealthReminder">
+                            💡 <strong>Pengingat H'pets:</strong> Jadwal booster vaksin rabies Milo berikutnya adalah <strong>Januari 2027</strong>.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal 1: Live Photo Preview -->
+    <div class="modal-overlay" id="photoModal">
+        <div class="modal-content-card" style="text-align: center;">
+            <h3 style="font-size: 18px; margin-bottom: 6px;">📸 Foto Anabul Sedang Dirawat</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">Diambil oleh Kak Sarah pada sesi Grooming terkini</p>
+            <div style="border-radius: 14px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <img src="hero-banner.jpg" alt="Live pet grooming photo" style="width: 100%; height: 240px; object-fit: cover;">
+            </div>
+            <button class="btn-dash-primary" id="closePhotoModal" style="width: 100%;">Tutup Tampilan</button>
+        </div>
+    </div>
+
+    <!-- Modal 2: Tambah Hewan Baru -->
+    <div class="modal-overlay" id="addPetModal">
+        <div class="modal-content-card">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">🐾 Daftarkan Anabul Baru</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Lengkapi data hewan kesayangan Anda untuk rekam medis H'pets.</p>
+            
+            <form id="formAddPet">
+                <div class="dash-field" style="margin-bottom: 14px;">
+                    <label for="newPetName">Nama Anabul *</label>
+                    <input type="text" id="newPetName" placeholder="Contoh: Choco / Belang" required>
+                </div>
+                <div class="dash-field" style="margin-bottom: 14px;">
+                    <label for="newPetType">Jenis Hewan *</label>
+                    <select id="newPetType">
+                        <option value="Kucing 🐱">Kucing 🐱</option>
+                        <option value="Anjing 🐶">Anjing 🐶</option>
+                        <option value="Kelinci / Small Pet 🐰">Kelinci / Small Pet 🐰</option>
+                    </select>
+                </div>
+                <div class="dash-field" style="margin-bottom: 14px;">
+                    <label for="newPetBreed">Ras Hewan</label>
+                    <input type="text" id="newPetBreed" placeholder="Contoh: British Shorthair / Poodle">
+                </div>
+                <div class="dash-field" style="margin-bottom: 20px;">
+                    <label for="newPetAge">Usia Hewan</label>
+                    <input type="text" id="newPetAge" placeholder="Contoh: 1 Tahun 2 Bulan">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="btn-public-home" style="flex: 1; border: none; cursor: pointer;" id="closeAddPetModal">Batal</button>
+                    <button type="submit" class="btn-dash-primary" style="flex: 2;">Simpan Profil Anabul</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

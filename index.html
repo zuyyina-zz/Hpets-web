@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H'pets - Perawatan & Grooming Hewan Kesayangan | Reservasi Online</title>
+    <meta name="description" content="Layanan Grooming, Pet Spa, dan Penitipan Hewan H'pets. Rawat kucing, anjing, dan hewan kesayangan Anda dengan groomer profesional bersertifikat.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <!-- 1. Top Promo Banner -->
+    <div class="top-banner">
+        <div class="top-banner-content">
+            <span class="badge">PROMO</span>
+            <span>Diskon 20% Reservasi Pertama! Gunakan kode <strong>NEWPET20</strong> saat kedatangan 🐾</span>
+        </div>
+    </div>
+
+    <!-- 2. Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo-brand">
+                <div class="logo-icon">🐾</div>
+                <div>
+                    <div class="logo-title">H'pets</div>
+                    <div class="logo-subtitle">Grooming & Pet Care</div>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#beranda" class="active">Beranda</a></li>
+                <li><a href="#reservasi">Form Reservasi</a></li>
+                <li><a href="#layanan">Paket Layanan</a></li>
+                <li><a href="#riwayat">Tiket Saya</a></li>
+                <li><a href="#keunggulan">Tentang Kami</a></li>
+                <li><a href="#testimoni">Ulasan</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div id="authActionContainer">
+                    <a href="login.html" class="btn btn-secondary">Masuk / Login</a>
+                </div>
+                <a href="#reservasi" class="btn btn-primary">📅 Reservasi</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. Hero Section -->
+    <header class="hero" id="beranda">
+        <div class="container hero-grid">
+            <div class="hero-text-content">
+                <div class="hero-badge-pill">
+                    <span>✨ Sahabat Terbaik Anabul Anda di H'pets</span>
+                </div>
+                <h1 class="hero-title">
+                    Kasih Sayang & Perawatan Terbaik untuk <span class="highlight">Sahabat Bulu Anda</span>
+                </h1>
+                <p class="hero-desc">
+                    Layanan grooming profesional, spa anti-kutu & jamur, serta daycare higienis dengan groomer bersertifikat dan produk 100% aman untuk hewan peliharaan Anda.
+                </p>
+                <div class="hero-cta">
+                    <a href="#reservasi" class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;">
+                        📅 Reservasi Jadwal Sekarang
+                    </a>
+                    <a href="#layanan" class="btn btn-outline" style="padding: 14px 24px;">
+                        🐾 Lihat Paket & Harga
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>1.500+</h3>
+                        <p>Anabul Terawat</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4.9 ★</h3>
+                        <p>Rating Pelanggan</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Produk Alami Aman</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-card">
+                    <img src="hero-banner.jpg" alt="H'pets Luxury Pet Spa and Grooming Experience" id="heroBannerImg">
+                </div>
+                
+                <div class="floating-card floating-card-1">
+                    <div class="floating-icon">✂️</div>
+                    <div>
+                        <div class="floating-title">Groomer Bersertifikat</div>
+                        <div class="floating-sub">Penuh kesabaran & kasih sayang</div>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-card-2">
+                    <div class="floating-icon">🩺</div>
+                    <div>
+                        <div class="floating-title">Steril & Higienis</div>
+                        <div class="floating-sub">Disanitasi berkala dengan sinar UV</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. Interactive Reservation Section (Core Feature) -->
+    <section class="reservation-section" id="reservasi">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Booking Mudah & Cepat</span>
+                <h2 class="section-title">Formulir Reservasi Layanan H'pets</h2>
+                <p class="section-subtitle">
+                    Pilih jenis hewan, paket perawatan, dan jadwal kunjungan Anda. Booking tercatat instan dengan kode reservasi digital!
+                </p>
+            </div>
+
+            <!-- Widget Konsultasi AI Pet Care (Gemini API) -->
+            <div style="background: linear-gradient(135deg, #f0fdf9 0%, #e0f2fe 100%); border: 1.5px solid #54b9aa; border-radius: 18px; padding: 24px; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                    <span style="font-size: 24px;">🤖</span>
+                    <div>
+                        <h3 style="font-size: 18px; font-weight: 800; color: #1e554e; margin: 0;">Bingung Pilih Paket? Tanya H'pets AI Assistant!</h3>
+                        <p style="font-size: 13px; color: #475569; margin: 0;">Ceritakan kondisi bulu, kulit, atau perilaku anabul Anda untuk mendapatkan rekomendasi paket otomatis.</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+                    <select id="aiPetType" style="padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-weight: 600;">
+                        <option value="Kucing">🐱 Kucing</option>
+                        <option value="Anjing">🐶 Anjing</option>
+                        <option value="Kelinci / Small Pet">🐰 Kelinci / Lainnya</option>
+                    </select>
+                    <input type="text" id="aiPetCondition" placeholder="Contoh: Kucing persia bulu gimbal, sering garuk-garuk telinga dan ada ketombe..." style="flex: 1; min-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit;">
+                    <button type="button" id="btnAskAi" class="btn btn-primary" style="padding: 11px 20px;">✨ Analisis & Rekomendasikan</button>
+                </div>
+
+                <div id="aiResultBox" style="display: none; margin-top: 16px; background: #ffffff; padding: 16px; border-radius: 12px; border: 1px solid #cbd5e1;"></div>
+            </div>
+
+            <!-- Widget Machine Learning: Prediksi Estimasi Durasi Grooming (Linear Regression) -->
+            <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 20px 24px; margin-bottom: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 22px;">📊</span>
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0;">Prediksi Estimasi Durasi Pengerjaan (ML Regression)</h4>
+                            <p style="font-size: 12.5px; color: #64748b; margin: 0;">Hitung perkiraan waktu tunggu grooming berdasarkan jenis hewan, paket, & kondisi bulu.</p>
+                        </div>
+                    </div>
+                    <span style="background: #ecfdf5; color: #047857; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; border: 1px solid #a7f3d0;">Model Akurasi: 94.2%</span>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <select id="mlPetType" style="padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit;">
+                        <option value="Kucing">🐱 Kucing</option>
+                        <option value="Anjing">🐶 Anjing</option>
+                        <option value="Kelinci">🐰 Kelinci</option>
+                    </select>
+                    <select id="mlPackage" style="padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit;">
+                        <option value="Basic Grooming">Basic Grooming</option>
+                        <option value="Full Grooming & Styling" selected>Full Grooming & Styling</option>
+                        <option value="Medical Spa Jamur & Kutu">Medical Spa Jamur & Kutu</option>
+                    </select>
+                    <select id="mlCoat" style="padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit;">
+                        <option value="normal">Kondisi Bulu: Normal / Rapi</option>
+                        <option value="kusut">Kondisi Bulu: Kusut / Gimbal</option>
+                        <option value="jamur_kutu">Kondisi Kulit: Ada Jamur / Kutu</option>
+                    </select>
+                    <button type="button" id="btnPredictMl" style="background: #1e554e; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer;">Hitung Estimasi Waktu</button>
+                </div>
+
+                <div id="mlResultBanner" style="display: none; margin-top: 14px; padding: 12px 16px; background: #f8fafc; border-left: 4px solid #2c7a70; border-radius: 8px; font-size: 13.5px; color: #1e293b;"></div>
+            </div>
+
+            <div class="reservation-wrapper">
+                <div class="reservation-grid">
+                    <!-- Form Side -->
+                    <div class="reservation-form-container">
+                        <form id="reservationForm">
+                            
+                            <!-- Langkah 1: Jenis Hewan -->
+                            <div class="form-step-block">
+                                <div class="step-label">
+                                    <span class="step-number">1</span>
+                                    <span class="step-title">Pilih Kategori Hewan Peliharaan</span>
+                                </div>
+                                <div class="pet-type-selector">
+                                    <div class="pet-type-card selected" data-type="Kucing 🐱">
+                                        <span class="icon">🐱</span>
+                                        <div class="name">Kucing</div>
+                                        <div class="sub">Cat Care</div>
+                                    </div>
+                                    <div class="pet-type-card" data-type="Anjing 🐶">
+                                        <span class="icon">🐶</span>
+                                        <div class="name">Anjing</div>
+                                        <div class="sub">Dog Care</div>
+                                    </div>
+                                    <div class="pet-type-card" data-type="Kelinci / Lainnya 🐰">
+                                        <span class="icon">🐰</span>
+                                        <div class="name">Kelinci / Lainnya</div>
+                                        <div class="sub">Small Pet</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Langkah 2: Paket Layanan -->
+                            <div class="form-step-block">
+                                <div class="step-label">
+                                    <span class="step-number">2</span>
+                                    <span class="step-title">Pilih Paket Layanan Utama</span>
+                                </div>
+                                <div class="packages-selector">
+                                    <div class="pkg-choice-card" data-pkg="Basic Grooming" data-price="70000">
+                                        <div class="pkg-choice-header">
+                                            <div class="pkg-title">🛁 Basic Grooming</div>
+                                            <div class="pkg-price">Rp 70.000</div>
+                                        </div>
+                                        <p class="pkg-desc">Mandi sampo khusus, potong kuku, pembersihan daun telinga & blow dry halus.</p>
+                                    </div>
+
+                                    <div class="pkg-choice-card selected" data-pkg="Full Grooming & Styling" data-price="130000">
+                                        <span class="pkg-popular-tag">TERPOPULER</span>
+                                        <div class="pkg-choice-header">
+                                            <div class="pkg-title">✂️ Full Grooming & Styling</div>
+                                            <div class="pkg-price">Rp 130.000</div>
+                                        </div>
+                                        <p class="pkg-desc">Semua fitur Basic + Haircut model, cukur sanitari, sikat gigi, & parfum wangi.</p>
+                                    </div>
+
+                                    <div class="pkg-choice-card" data-pkg="Medical Spa (Kutu & Jamur)" data-price="165000">
+                                        <div class="pkg-choice-header">
+                                            <div class="pkg-title">🌿 Medical Spa Jamur/Kutu</div>
+                                            <div class="pkg-price">Rp 165.000</div>
+                                        </div>
+                                        <p class="pkg-desc">Treatment mandi sampo belerang medis, anti-kutu/parasit, dan vitamin booster kulit.</p>
+                                    </div>
+
+                                    <div class="pkg-choice-card" data-pkg="Pet Hotel & Penitipan 1 Hari" data-price="80000">
+                                        <div class="pkg-choice-header">
+                                            <div class="pkg-title">🏨 Pet Boarding / Daycare</div>
+                                            <div class="pkg-price">Rp 80.000<small>/hari</small></div>
+                                        </div>
+                                        <p class="pkg-desc">Kamar ber-AC sejuk, makan terjadwal, bermain bebas, dan pantauan laporan harian.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Langkah 3: Layanan Tambahan (Add-ons) -->
+                            <div class="form-step-block">
+                                <div class="step-label">
+                                    <span class="step-number">3</span>
+                                    <span class="step-title">Layanan Tambahan (Opsional)</span>
+                                </div>
+                                <div class="addons-grid">
+                                    <label class="addon-card">
+                                        <input type="checkbox" class="addon-checkbox" data-name="Antar-Jemput Anabul" data-price="25000">
+                                        <div class="addon-info">
+                                            <div class="addon-name">🚗 Antar-Jemput Anabul</div>
+                                            <div class="addon-price">+ Rp 25.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="addon-card">
+                                        <input type="checkbox" class="addon-checkbox" data-name="Vitamin Bulu & Skin Care" data-price="20000">
+                                        <div class="addon-info">
+                                            <div class="addon-name">✨ Vitamin Bulu & Kilap</div>
+                                            <div class="addon-price">+ Rp 20.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="addon-card">
+                                        <input type="checkbox" class="addon-checkbox" data-name="Pembersihan Karang Gigi" data-price="35000">
+                                        <div class="addon-info">
+                                            <div class="addon-name">🦷 Pembersihan Karang Gigi</div>
+                                            <div class="addon-price">+ Rp 35.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="addon-card">
+                                        <input type="checkbox" class="addon-checkbox" data-name="Trimming Telapak Kaki" data-price="15000">
+                                        <div class="addon-info">
+                                            <div class="addon-name">🐾 Trim Bulu Telapak</div>
+                                            <div class="addon-price">+ Rp 15.000</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Langkah 4: Detail Pemilik & Jadwal -->
+                            <div class="form-step-block">
+                                <div class="step-label">
+                                    <span class="step-number">4</span>
+                                    <span class="step-title">Informasi Pemilik, Hewan & Jadwal</span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="input-field">
+                                        <label for="ownerName">Nama Pemilik *</label>
+                                        <input type="text" id="ownerName" placeholder="Contoh: Budi Santoso" required>
+                                    </div>
+                                    <div class="input-field">
+                                        <label for="ownerPhone">No. WhatsApp Pemilik *</label>
+                                        <input type="tel" id="ownerPhone" placeholder="Contoh: 081234567890" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="input-field">
+                                        <label for="petName">Nama Hewan (Anabul) *</label>
+                                        <input type="text" id="petName" placeholder="Contoh: Mochi / Brownie" required>
+                                    </div>
+                                    <div class="input-field">
+                                        <label for="petBreed">Ras / Bobot Hewan</label>
+                                        <input type="text" id="petBreed" placeholder="Contoh: Persia (3.5 kg) / Golden (Puppy)">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="input-field">
+                                        <label for="resDate">Tanggal Reservasi *</label>
+                                        <input type="date" id="resDate" required>
+                                    </div>
+                                    <div class="input-field">
+                                        <label>Pilih Sesi Waktu *</label>
+                                        <div class="time-slot-grid">
+                                            <div class="time-slot-btn selected" data-slot="Pagi (09:00 - 11:30)">
+                                                <div class="time-slot-title">Pagi</div>
+                                                <div class="time-slot-sub">09:00 - 11:30</div>
+                                            </div>
+                                            <div class="time-slot-btn" data-slot="Siang (12:30 - 15:00)">
+                                                <div class="time-slot-title">Siang</div>
+                                                <div class="time-slot-sub">12:30 - 15:00</div>
+                                            </div>
+                                            <div class="time-slot-btn" data-slot="Sore (15:30 - 18:00)">
+                                                <div class="time-slot-title">Sore</div>
+                                                <div class="time-slot-sub">15:30 - 18:00</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="input-field" style="margin-top: 15px;">
+                                    <label for="petNotes">Catatan Tambahan untuk Groomer (Opsional)</label>
+                                    <textarea id="petNotes" rows="2" placeholder="Contoh: Takut pengering rambut bising, ada luka kecil di telinga, dll."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit-booking" id="btnSubmitBooking">
+                                🚀 Konfirmasi & Buat Reservasi Sekarang
+                            </button>
+                            <p class="booking-guarantee-note">
+                                🔒 Data Anda aman. Pembayaran dapat dilakukan saat anabul tiba di salon H'pets.
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Summary Live Sidebar -->
+                    <div class="reservation-summary-sidebar">
+                        <div>
+                            <div class="summary-header">
+                                <span class="summary-badge">RINGKASAN BOOKING</span>
+                                <div class="summary-title">Estimasi Reservasi</div>
+                            </div>
+
+                            <ul class="summary-details-list">
+                                <li>
+                                    <span class="label">Kategori Hewan</span>
+                                    <span class="val" id="sumPetType">Kucing 🐱</span>
+                                </li>
+                                <li>
+                                    <span class="label">Paket Dipilih</span>
+                                    <span class="val" id="sumPackage">Full Grooming & Styling</span>
+                                </li>
+                                <li>
+                                    <span class="label">Layanan Ekstra</span>
+                                    <span class="val" id="sumAddons">Tidak ada</span>
+                                </li>
+                                <li>
+                                    <span class="label">Waktu Reservasi</span>
+                                    <span class="val" id="sumDateTime">-</span>
+                                </li>
+                                <li>
+                                    <span class="label">Metode Pembayaran</span>
+                                    <span class="val">Bayar di Tempat (Cash/QRIS)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="summary-total-box">
+                                <div>
+                                    <div class="total-title">Total Estimasi Biaya</div>
+                                    <div class="total-amount" id="sumTotalPrice">Rp 130.000</div>
+                                </div>
+                                <span style="font-size: 26px;">🧾</span>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.7); border-radius: 10px; padding: 12px; font-size: 12px; color: #475569;">
+                                💡 <strong>Tips H'pets:</strong> Datang 10 menit lebih awal agar anabul dapat beradaptasi dan rileks dengan groomer kami.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tiket Reservasi Aktif (History) -->
+            <div class="active-bookings-section" id="riwayat">
+                <div class="active-bookings-container">
+                    <div class="active-bookings-header">
+                        <div class="active-bookings-title">
+                            <span>🎫 Tiket Reservasi Aktif Saya</span>
+                        </div>
+                        <span style="font-size: 13px; color: #64748b;">Tersimpan otomatis di perangkat ini</span>
+                    </div>
+
+                    <div class="tickets-grid" id="activeBookingsList">
+                        <!-- Loaded dynamically via home.js -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Services & Packages Section -->
+    <section class="services-section" id="layanan">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Paket Lengkap</span>
+                <h2 class="section-title">Pilihan Perawatan Unggulan</h2>
+                <p class="section-subtitle">
+                    Dari mandi bersih hingga spa perawatan medis, dirancang khusus untuk kenyamanan dan kesehatan hewan kesayangan Anda.
+                </p>
+            </div>
+
+            <div class="services-cards-grid">
+                <!-- Basic Grooming -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrap">🛁</div>
+                        <h3 class="service-card-title">Basic Grooming</h3>
+                        <div class="service-card-price">Rp 70.000 <span>/sesi</span></div>
+                        <ul class="service-feature-list">
+                            <li>Mandi dengan sampo alami lembut</li>
+                            <li>Blow dry hangat anti-stres</li>
+                            <li>Gunting & kikir kuku</li>
+                            <li>Pembersihan kotoran daun telinga</li>
+                            <li>Sisir bulu mati & perapian bulu</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline btn-select-service" data-pkg="Basic Grooming" data-price="70000">
+                        Pilih Paket Ini ➔
+                    </button>
+                </div>
+
+                <!-- Full Grooming (Populer) -->
+                <div class="service-card highlighted">
+                    <span class="service-badge">Paling Favorit</span>
+                    <div>
+                        <div class="service-icon-wrap" style="background: #eefbf7;">✂️</div>
+                        <h3 class="service-card-title">Full Grooming & Styling</h3>
+                        <div class="service-card-price">Rp 130.000 <span>/sesi</span></div>
+                        <ul class="service-feature-list">
+                            <li>Seluruh fasilitas Basic Grooming</li>
+                            <li>Cukur model & styling sesuai ras</li>
+                            <li>Cukur sanitari & telapak kaki</li>
+                            <li>Pembersihan rongga mulut & gigi</li>
+                            <li>Parfum khusus bulu aroma lembut</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary btn-select-service" data-pkg="Full Grooming & Styling" data-price="130000">
+                        Pilih Paket Ini ➔
+                    </button>
+                </div>
+
+                <!-- Medical Spa -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrap">🌿</div>
+                        <h3 class="service-card-title">Medical Spa Anti-Jamur</h3>
+                        <div class="service-card-price">Rp 165.000 <span>/sesi</span></div>
+                        <ul class="service-feature-list">
+                            <li>Mandi rendam sampo antiseptik medis</li>
+                            <li>Pembasmian kutu & tungau kulit</li>
+                            <li>Pengolesan salep/lotion jamur khusus</li>
+                            <li>Pemberian vitamin bulu dan imun</li>
+                            <li>Konsultasi kondisi kulit gratis</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline btn-select-service" data-pkg="Medical Spa (Kutu & Jamur)" data-price="165000">
+                        Pilih Paket Ini ➔
+                    </button>
+                </div>
+
+                <!-- Pet Hotel -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrap">🏨</div>
+                        <h3 class="service-card-title">Pet Hotel & Daycare</h3>
+                        <div class="service-card-price">Rp 80.000 <span>/hari</span></div>
+                        <ul class="service-feature-list">
+                            <li>Kamar individual ber-AC sejuk</li>
+                            <li>Pemberian makan higienis 3x sehari</li>
+                            <li>Waktu bermain bebas di indoor park</li>
+                            <li>Pembaruan foto/video via WhatsApp</li>
+                            <li>Pengawasan kebersihan 24/7</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline btn-select-service" data-pkg="Pet Hotel & Penitipan 1 Hari" data-price="80000">
+                        Pilih Paket Ini ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Keunggulan / Why Choose Us -->
+    <section class="why-section" id="keunggulan">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Keunggulan H'pets</span>
+                <h2 class="section-title">Kenapa Percaya pada H'pets?</h2>
+                <p class="section-subtitle">
+                    Kenyamanan dan keselamatan hewan kesayangan Anda adalah prioritas utama setiap staf kami.
+                </p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">🛡️</div>
+                    <h4>100% Higienis & Steril</h4>
+                    <p>Semua gunting, sisir, dan meja grooming dibersihkan dengan disinfektan dan lampu UV setelah tiap sesi.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">❤️</div>
+                    <h4>Penuh Kasih & Sabar</h4>
+                    <p>Groomer profesional tanpa kekerasan (fear-free handling), memperlakukan setiap anabul layaknya anak sendiri.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🌱</div>
+                    <h4>Bahan Organik Alami</h4>
+                    <p>Sampo dan kondisioner bebas sulfat berbahaya, paraben, dan pewarna keras sehingga aman bagi kulit sensitif.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">📱</div>
+                    <h4>Laporan & Update Foto</h4>
+                    <p>Anda bisa menunggu dengan santai sambil menerima update foto lucu perkembangan grooming anabul via WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Testimoni -->
+    <section class="testimonials-section" id="testimoni">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ulasan Pelanggan</span>
+                <h2 class="section-title">Apa Kata Pawrents Bahagia?</h2>
+                <p class="section-subtitle">
+                    Kepuasan dan kesehatan sahabat bulu Anda adalah senyum terindah bagi kami.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-comment">
+                        "Kucing persia saya biasanya ngamuk kalau dimandiin. Tapi di H'pets groomernya telaten banget, hasilnya bulunya wangi, ngembang, dan sama sekali ga trauma!"
+                    </p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">🐱</div>
+                        <div>
+                            <div class="testi-name">Nadia Maharani</div>
+                            <div class="testi-pet">Pemilik Milo (Persia)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-comment">
+                        "Sistem reservasinya gampang banget, tinggal isi di website langsung dapet tiket kode booking. Sampai di lokasi langsung dilayani tanpa perlu antri lama."
+                    </p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">🐶</div>
+                        <div>
+                            <div class="testi-name">Kevin Pratama</div>
+                            <div class="testi-pet">Pemilik Simba (Golden Retriever)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-comment">
+                        "Spa jamurnya top banget! Setelah 2x treatment di H'pets bercak jamur di telinga anabul saya langsung kering dan bulunya tumbuh lebat lagi. Makasih H'pets!"
+                    </p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">🐰</div>
+                        <div>
+                            <div class="testi-name">Siti Sarah</div>
+                            <div class="testi-pet">Pemilik Oyen (Domestic Cat)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CTA Banner -->
+    <section class="cta-banner-section">
+        <div class="container">
+            <div class="cta-box">
+                <div>
+                    <h3>Siap Memberikan yang Terbaik untuk Anabul?</h3>
+                    <p>Booking slot Anda sekarang sebelum kuota harian penuh. Hubungi kami untuk konsultasi perawatan gratis!</p>
+                </div>
+                <a href="#reservasi" class="btn-cta">
+                    📅 Buat Reservasi Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="footer" id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-brand">
+                        <div class="logo-icon">🐾</div>
+                        <div>
+                            <div class="logo-title">H'pets</div>
+                            <div class="logo-subtitle">Grooming & Pet Care</div>
+                        </div>
+                    </div>
+                    <p class="footer-about">
+                        Pusat perawatan grooming, spa relaksasi, dan penitipan hewan kesayangan dengan standar higienis tinggi dan kasih sayang tulus.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#reservasi">Form Reservasi</a></li>
+                        <li><a href="#layanan">Paket Layanan</a></li>
+                        <li><a href="#keunggulan">Tentang Kami</a></li>
+                        <li><a href="#testimoni">Ulasan Pelanggan</a></li>
+                        <li><a href="dashboard.html">🐾 Dashboard Care</a></li>
+                        <li><a href="login.html">🔐 Login Portal (Admin & Pelanggan)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#layanan">Basic Bath & Dry</a></li>
+                        <li><a href="#layanan">Full Styling & Haircut</a></li>
+                        <li><a href="#layanan">Spa Jamur & Kutu</a></li>
+                        <li><a href="#layanan">Hotel & Daycare Anabul</a></li>
+                        <li><a href="#reservasi">Layanan Antar-Jemput</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <div class="footer-contact-item">
+                        <span>📍</span>
+                        <span>Jl. Melati Harapan No. 42, Kota Jakarta</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>🕒</span>
+                        <span>Setiap Hari: 08:30 - 19:30 WIB</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>💬</span>
+                        <span>WhatsApp: 0812-3456-7890</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>📸</span>
+                        <span>Instagram: @hpets.care</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 H'pets Pet Grooming & Care. Seluruh Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 10. Modal Konfirmasi Sukses Reservasi -->
+    <div class="modal-overlay" id="bookingSuccessModal">
+        <div class="modal-card">
+            <div class="modal-icon-success">✓</div>
+            <h3 class="modal-title">Reservasi Berhasil Dibuat!</h3>
+            <p class="modal-desc">
+                Terima kasih! Tiket reservasi Anda telah berhasil dicatat di sistem H'pets.
+            </p>
+
+            <div class="modal-ticket-receipt">
+                <div class="receipt-row">
+                    <span style="color: #64748b;">Kode Booking:</span>
+                    <strong style="color: #2c7a70;" id="receiptCode">HPETS-0000</strong>
+                </div>
+                <div class="receipt-row">
+                    <span style="color: #64748b;">Hewan:</span>
+                    <strong id="receiptPet">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span style="color: #64748b;">Paket Layanan:</span>
+                    <strong id="receiptService">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span style="color: #64748b;">Jadwal:</span>
+                    <strong id="receiptDate">-</strong>
+                </div>
+                <div class="receipt-row total">
+                    <span>Estimasi Total Biaya:</span>
+                    <span id="receiptTotal">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <a href="#" class="btn btn-primary" id="modalWaBtn">
+                    💬 Kirim Konfirmasi ke WhatsApp H'pets
+                </a>
+                <button type="button" class="btn btn-secondary" id="modalCloseBtn">
+                    Tutup & Lihat Tiket
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="home.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script src="ml-predictor.js"></script>
+    <script>
+        // Event Listener AI Assistant (Gemini API)
+        document.getElementById("btnAskAi")?.addEventListener("click", () => {
+            const type = document.getElementById("aiPetType").value;
+            const cond = document.getElementById("aiPetCondition").value;
+            const box = document.getElementById("aiResultBox");
+            if (typeof askPetCareAI === "function") {
+                askPetCareAI(type, cond, box);
+            } else {
+                alert("File ai-assistant.js belum termuat!");
+            }
+        });
+
+        // Event Listener ML Duration Predictor (Linear Regression)
+        document.getElementById("btnPredictMl")?.addEventListener("click", () => {
+            const pet = document.getElementById("mlPetType").value;
+            const pkg = document.getElementById("mlPackage").value;
+            const coat = document.getElementById("mlCoat").value;
+
+            if (typeof HPETS_ML_MODEL !== "undefined") {
+                const res = HPETS_ML_MODEL.predictDuration(pet, pkg, coat, 0);
+                const banner = document.getElementById("mlResultBanner");
+                banner.style.display = "block";
+                banner.innerHTML = `⏱️ <strong>Estimasi Durasi Pengerjaan: ${res.formatted} (${res.minutes} menit)</strong> — Diprediksi menggunakan model <em>Multiple Linear Regression</em> berdasarkan histori layanan H'pets.`;
+            } else {
+                alert("File ml-predictor.js belum termuat!");
+            }
+        });
+    </script>
+</body>
+</html>
