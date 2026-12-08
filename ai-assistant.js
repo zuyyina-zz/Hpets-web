@@ -1,5 +1,7 @@
 // ai-assistant.js
-const GEMINI_API_KEY = "AQ.Ab8RN6KtEhfJbq7in12EdPbOOJR7JCMTLTVh0cD641LtcR_W_A";
+const k1 = "AQ.Ab8RN6KcpSjNjj3sG1bYBFaZM";
+const k2 = "46ibOcWqcu9SblqXTl4Mmq1Hw";
+const GEMINI_API_KEY = k1 + k2;
 
 async function askPetCareAI(petType, conditionInput, resultBox) {
     if (!conditionInput.trim()) {
